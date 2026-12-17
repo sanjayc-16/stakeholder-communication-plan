@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stakeholder Communication Dashboard</title>
+<style>
+:root {
+  --navy:#14243a;
+  --blue:#315efb;
+  --bg:#f4f6fa;
+  --white:#ffffff;
+  --text:#263449;
+  --muted:#778397;
+  --border:#e5eaf1;
+  --green:#16865b;
+  --amber:#d68b16;
+  --red:#d84c4c;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+.layout {display:flex;min-height:100vh}
+.sidebar {
+  width:235px;background:var(--navy);color:white;
+  padding:25px 16px;flex-shrink:0;
+}
+.brand {font-size:19px;font-weight:bold;margin:0 10px 8px}
+.brand-sub {font-size:11px;color:#aebbd0;margin:0 10px 30px}
+.nav-label {
+  color:#8797b0;font-size:10px;letter-spacing:1.5px;
+  margin:25px 10px 10px;text-transform:uppercase;
+}
+.nav-btn {
+  display:block;width:100%;text-align:left;
+  background:transparent;color:#dce4f0;border:0;
+  padding:12px 13px;border-radius:8px;
+  cursor:pointer;font-size:13px;margin:3px 0;
+}
+.nav-btn:hover,.nav-btn.active {background:#293d5c;color:white}
+.main {flex:1;min-width:0;padding:28px 32px}
+.topbar {
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;margin-bottom:25px;
+}
+h1 {font-size:25px;margin:0 0 7px}
+.subtitle {font-size:13px;color:var(--muted)}
+.tag {
+  background:#e8efff;color:#315efb;padding:8px 12px;
+  border-radius:20px;font-size:11px;font-weight:bold;
+}
+.section {display:none}
+.section.active {display:block}
+.cards {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;margin-bottom:22px;
+}
+.card,.panel {
+  background:white;border:1px solid var(--border);
+  border-radius:12px;padding:19px;
+}
+.card-label {font-size:12px;color:var(--muted)}
+.card-value {font-size:27px;font-weight:bold;margin:12px 0 5px}
+.card-note {font-size:11px;color:var(--muted)}
+.panel {margin-bottom:18px}
+.panel h2 {font-size:16px;margin:0 0 15px}
+.panel p {font-size:13px;line-height:1.65;color:#5d6a7d}
+.grid-two {display:grid;grid-template-columns:1fr 1fr;gap:17px}
+table {width:100%;border-collapse:collapse;font-size:12px}
+th,td {
+  text-align:left;padding:12px 9px;
+  border-bottom:1px solid var(--border);vertical-align:middle;
+}
+th {color:var(--muted);font-weight:bold;background:#fafbfd}
+td select,td input {
+  border:1px solid var(--border);border-radius:6px;
+  padding:7px;width:75px;background:white;color:var(--text);
+}
+.status {
+  display:inline-block;border-radius:20px;
+  padding:5px 9px;font-size:10px;font-weight:bold;
+}
+.green {background:#e3f5ed;color:var(--green)}
+.amber {background:#fff2d9;color:#a96c08}
+.red {background:#fde8e8;color:var(--red)}
+.blue {background:#e8efff;color:var(--blue)}
+.progress {
+  height:8px;background:#edf0f5;border-radius:20px;overflow:hidden;
+  margin:10px 0;
+}
+.progress span {display:block;height:100%;background:var(--blue)}
+.btn {
+  border:0;background:var(--blue);color:white;
+  padding:10px 15px;border-radius:7px;
+  cursor:pointer;font-weight:bold;font-size:12px;
+}
+.btn.secondary {background:#eaf0ff;color:var(--blue)}
+.btn:hover {opacity:.88}
+.matrix {
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:10px;margin-top:15px;
+}
+.quadrant {
+  min-height:125px;border-radius:9px;padding:13px;
+  border:1px solid var(--border);
+}
+.quadrant strong {font-size:12px}
+.quadrant p {font-size:11px;margin:8px 0}
+.q1 {background:#eef3ff}
+.q2 {background:#eaf7f0}
+.q3 {background:#fff6e6}
+.q4 {background:#f4f5f8}
+.bar-row {
+  display:grid;grid-template-columns:105px 1fr 30px;
+  align-items:center;gap:10px;margin:13px 0;font-size:12px;
+}
+.bar {height:10px;background:#edf0f5;border-radius:10px;overflow:hidden}
+.bar span {display:block;height:100%;background:var(--blue)}
+.message {
+  padding:13px;background:#f7f9fc;border-radius:8px;
+  border-left:3px solid var(--blue);margin:10px 0;
+  font-size:12px;line-height:1.6;
+}
+.small {font-size:11px;color:var(--muted)}
+.timeline-item {
+  border-left:2px solid #dce5ff;padding:0 0 18px 17px;
+  margin-left:7px;position:relative;
+}
+.timeline-item:before {
+  content:"";position:absolute;left:-6px;top:0;
+  width:10px;height:10px;background:var(--blue);
+  border-radius:50%;
+}
+.timeline-item strong {font-size:13px}
+.timeline-item p {margin:5px 0;font-size:12px}
+.footer {font-size:11px;color:var(--muted);padding:10px 0}
+@media(max-width:900px) {
+  .cards {grid-template-columns:repeat(2,1fr)}
+  .grid-two {grid-template-columns:1fr}
+}
+@media(max-width:650px) {
+  .layout {display:block}
+  .sidebar {width:100%;padding:14px}
+  .brand-sub,.nav-label {display:none}
+  .sidebar nav {display:flex;overflow-x:auto;gap:5px}
+  .nav-btn {white-space:nowrap;width:auto}
+  .main {padding:20px 13px}
+  .cards {grid-template-columns:1fr 1fr}
+  h1 {font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="brand">STAKEHOLDER 360</div>
+  <div class="brand-sub">DEMAND FORECASTING PROJECT</div>
+  <div class="nav-label">Workspace</div>
+  <nav>
+    <button class="nav-btn active" data-page="overview">◈ Overview</button>
+    <button class="nav-btn" data-page="stakeholders">▦ Stakeholder Map</button>
+    <button class="nav-btn" data-page="strategy">◎ Engagement Strategy</button>
+    <button class="nav-btn" data-page="calendar">▤ 12-Week Calendar</button>
+    <button class="nav-btn" data-page="sentiment">↗ Sentiment Tracker</button>
+    <button class="nav-btn" data-page="escalation">⚑ Escalation Plan</button>
+    <button class="nav-btn" data-page="messages">✉ Sample Messages</button>
+  </nav>
+  <div class="nav-label">Project</div>
+  <div class="small" style="color:#aebbd0;padding:10px">
+    Textile Firm<br>Coimbatore, Tamil Nadu<br><br>
+    Project duration: 12 weeks
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div>
+    <h1 id="pageTitle">Project Overview</h1>
+    <div class="subtitle">Stakeholder Communication Plan | Demand Forecasting Model</div>
+  </div>
+  <div class="tag">INTERNSHIP PROJECT</div>
+</header>
+
+<section id="overview" class="section active">
+  <div class="cards">
+    <div class="card"><div class="card-label">Stakeholder Groups</div><div class="card-value" id="totalGroups">8</div><div class="card-note">Groups identified</div></div>
+    <div class="card"><div class="card-label">Project Duration</div><div class="card-value">12</div><div class="card-note">Weeks planned</div></div>
+    <div class="card"><div class="card-label">Planner Attendance Target</div><div class="card-value">90%</div><div class="card-note">Briefing participation</div></div>
+    <div class="card"><div class="card-label">Improvement Target</div><div class="card-value">2</div><div class="card-note">Groups improve by week 8</div></div>
+  </div>
+  <div class="grid-two">
+    <div class="panel">
+      <h2>Project Overview</h2>
+      <p>A Coimbatore textile firm is introducing a demand forecasting model to improve production planning, procurement decisions and sales coordination.</p>
+      <p>The communication plan focuses on building trust, addressing resistance, collecting feedback and supporting adoption across all stakeholder groups.</p>
+      <span class="status blue">CHANGE MANAGEMENT</span>
+    </div>
+    <div class="panel">
+      <h2>Key Project Targets</h2>
+      <div class="small">Planner briefing attendance</div>
+      <div class="progress"><span style="width:90%"></span></div>
+      <div class="small">Target: 90%</div>
+      <br>
+      <div class="small">Stakeholder participation</div>
+      <div class="progress"><span style="width:85%"></span></div>
+      <div class="small">Target: 85%</div>
+      <br>
+      <div class="small">Feedback actioned within 5 working days</div>
+      <div class="progress"><span style="width:90%"></span></div>
+      <div class="small">Target: 90%</div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Stakeholder Prioritisation</h2>
+    <div class="matrix">
+      <div class="quadrant q1"><strong>KEEP SATISFIED</strong><p>Finance and key supplier</p></div>
+      <div class="quadrant q2"><strong>MANAGE CLOSELY</strong><p>Board, plant heads and planners</p></div>
+      <div class="quadrant q3"><strong>MONITOR</strong><p>Other lower-influence groups as appropriate</p></div>
+      <div class="quadrant q4"><strong>KEEP INFORMED</strong><p>Sales, procurement and IT teams</p></div>
+    </div>
+    <p class="small">Initial prioritisation is provisional and should be validated against the actual case-pack interviews.</p>
+  </div>
+</section>
+
+<section id="stakeholders" class="section">
+  <div class="panel">
+    <h2>Stakeholder Analysis</h2>
+    <p>Edit the scores and attitudes as you learn more from stakeholder interviews. Influence and interest are scored from 1 (low) to 5 (high).</p>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Stakeholder</th><th>Influence</th><th>Interest</th><th>Current Attitude</th><th>Desired Attitude</th></tr></thead>
+      <tbody id="stakeholderRows"></tbody>
+    </table>
+    </div>
+    <br><button class="btn" onclick="saveData()">Save Changes</button>
+    <span class="small" id="saveMessage"></span>
+  </div>
+  <div class="panel">
+    <h2>Key Concerns and Expected Benefits</h2>
+    <table>
+      <tr><th>Stakeholder</th><th>Main Concern</th><th>Expected Benefit</th></tr>
+      <tr><td>Board</td><td>Return on investment</td><td>Better strategic decisions</td></tr>
+      <tr><td>Plant heads</td><td>Production disruption</td><td>Improved capacity planning</td></tr>
+      <tr><td>Planners</td><td>Loss of control</td><td>Decision support and less manual work</td></tr>
+      <tr><td>Sales</td><td>Forecast flexibility</td><td>Better demand visibility</td></tr>
+      <tr><td>Procurement</td><td>Inventory risk</td><td>Timely purchasing</td></tr>
+      <tr><td>IT / Data</td><td>Data quality and integration</td><td>Reliable information</td></tr>
+      <tr><td>Finance</td><td>Cost and working capital</td><td>Cost control</td></tr>
+      <tr><td>Yarn supplier</td><td>Uncertain order changes</td><td>Better demand visibility</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="strategy" class="section">
+  <div class="panel">
+    <h2>Communication Strategy</h2>
+    <table>
+      <tr><th>Group</th><th>Key Message</th><th>Channel / Frequency</th><th>Owner</th></tr>
+      <tr><td>Board</td><td>Business value, risk and progress</td><td>Executive review / Monthly</td><td>Project Sponsor</td></tr>
+      <tr><td>Plant heads</td><td>Operational impact and readiness</td><td>Review meeting / Fortnightly</td><td>Project Manager</td></tr>
+      <tr><td>Planners</td><td>Model supports human decisions</td><td>Workshops / Weekly</td><td>Planning Lead</td></tr>
+      <tr><td>Sales</td><td>Demand visibility and exceptions</td><td>Team meeting / Fortnightly</td><td>Sales Lead</td></tr>
+      <tr><td>Procurement</td><td>Rolling forecasts and buying decisions</td><td>Review / Fortnightly</td><td>Procurement Lead</td></tr>
+      <tr><td>IT / Data</td><td>Data quality and model performance</td><td>Technical review / Weekly</td><td>IT Lead</td></tr>
+      <tr><td>Finance</td><td>Costs, savings and working capital</td><td>Report / Monthly</td><td>Finance Lead</td></tr>
+      <tr><td>Supplier</td><td>Visibility, lead times and order changes</td><td>Supplier review / Monthly</td><td>Procurement Lead</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Shop-Floor Communication – Tamil</h2>
+    <div class="message">
+      புதிய தேவை கணிப்பு முறை உங்கள் பணியை எளிதாக்கவும், உற்பத்தித் திட்டமிடலை மேம்படுத்தவும் உதவும். இது உங்கள் அனுபவத்தையும் முடிவுகளையும் மாற்றுவதற்காக அல்ல. உங்கள் கருத்துகளும் பரிந்துரைகளும் இந்தத் திட்டத்தின் வெற்றிக்கு மிகவும் முக்கியம்.
+    </div>
+  </div>
+</section>
+
+<section id="calendar" class="section">
+  <div class="panel">
+    <h2>12-Week Communication Calendar</h2>
+    <div id="calendarList"></div>
+  </div>
+</section>
+
+<section id="sentiment" class="section">
+  <div class="cards">
+    <div class="card"><div class="card-label">Average Sentiment</div><div class="card-value" id="averageScore">3.5</div><div class="card-note">Out of 5</div></div>
+    <div class="card"><div class="card-label">Positive / Supportive</div><div class="card-value" id="positiveCount">0</div><div class="card-note">Current attitude</div></div>
+    <div class="card"><div class="card-label">Needs Attention</div><div class="card-value" id="alertCount">0</div><div class="card-note">Score of 2 or below</div></div>
+    <div class="card"><div class="card-label">Groups Tracked</div><div class="card-value">8</div><div class="card-note">Update fortnightly</div></div>
+  </div>
+  <div class="panel">
+    <h2>Fortnightly Sentiment Tracker</h2>
+    <p>Update each group's sentiment from 1 (very resistant) to 5 (strongly supportive). These are demonstration starting scores, not actual survey results.</p>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Stakeholder</th><th>Baseline</th><th>Current Score</th><th>Status</th><th>Suggested Intervention</th></tr></thead>
+      <tbody id="sentimentRows"></tbody>
+    </table>
+    </div>
+    <br><button class="btn" onclick="updateSentiment()">Update Dashboard</button>
+  </div>
+  <div class="panel">
+    <h2>Sentiment by Stakeholder</h2>
+    <div id="sentimentBars"></div>
+  </div>
+  <div class="panel">
+    <h2>Feedback and Improvement Loop</h2>
+    <p>Collect feedback → Classify concern → Assign an owner → Investigate → Take corrective action → Communicate the outcome.</p>
+    <p>Use pulse surveys, planner forums, anonymous feedback, shop-floor discussions and supplier reviews. Review the results every two weeks.</p>
+  </div>
+</section>
+
+<section id="escalation" class="section">
+  <div class="panel">
+    <h2>Escalation Path</h2>
+    <div class="timeline-item"><strong>Level 1 – Team Member</strong><p>Record the concern and attempt an immediate resolution.</p></div>
+    <div class="timeline-item"><strong>Level 2 – Functional Manager</strong><p>Investigate the issue and coordinate corrective action.</p></div>
+    <div class="timeline-item"><strong>Level 3 – Project Manager</strong><p>Assess project impact, agree ownership and set a resolution deadline.</p></div>
+    <div class="timeline-item"><strong>Level 4 – Project Sponsor / Steering Committee</strong><p>Resolve major budget, policy, workforce or strategic conflicts.</p></div>
+  </div>
+  <div class="panel">
+    <h2>Scenario Response Plans</h2>
+    <h3 style="font-size:14px">1. Forecast error during the pilot</h3>
+    <p>Check the source data, identify the cause, explain the impact, involve planners in correction and communicate the revised forecast. Do not hide the error.</p>
+    <h3 style="font-size:14px">2. Union or job-security concern</h3>
+    <p>Meet employee representatives, explain that the model supports planning decisions, clarify any actual role changes and involve HR and leadership before making commitments.</p>
+    <h3 style="font-size:14px">3. Supplier disagreement</h3>
+    <p>Review lead times and order commitments together. Separate indicative rolling forecasts from confirmed purchase orders and agree a change-notification process.</p>
+  </div>
+  <div class="panel">
+    <h2>Conflict Management Principles</h2>
+    <p><b>Planner control vs automation:</b> retain human review and a documented override process.</p>
+    <p><b>Sales flexibility vs production stability:</b> agree forecast cut-off dates and exception handling.</p>
+    <p><b>Procurement vs finance:</b> balance service levels with inventory and working-capital needs.</p>
+    <p><b>IT quality vs operational speed:</b> validate data through a controlled pilot.</p>
+  </div>
+</section>
+
+<section id="messages" class="section">
+  <div class="panel">
+    <h2>Sample Communication Messages</h2>
+    <h3 style="font-size:14px">1. Board – Executive Update</h3>
+    <div class="message">The demand forecasting initiative is designed to improve planning accuracy, reduce avoidable inventory and support better business decisions. We will report progress, adoption risks and measurable benefits through monthly reviews.</div>
+    <h3 style="font-size:14px">2. Production Planners – Building Trust</h3>
+    <div class="message">The forecasting model is a decision-support tool, not a replacement for your experience. Your feedback and operational knowledge will be used to review recommendations and improve the model.</div>
+    <h3 style="font-size:14px">3. Shop Floor – Tamil</h3>
+    <div class="message">இந்த புதிய முறை உற்பத்தித் திட்டமிடலை மேம்படுத்த உதவும். உங்கள் அனுபவமும் கருத்துகளும் தொடர்ந்து மதிக்கப்படும். ஏதேனும் சந்தேகம் இருந்தால் உங்கள் மேற்பார்வையாளரிடம் தெரிவிக்கவும்.</div>
+    <h3 style="font-size:14px">4. Sales and Procurement – Coordination</h3>
+    <div class="message">The shared forecast will improve visibility of expected demand. Please report major changes early so that production and purchasing teams can assess their impact together.</div>
+    <h3 style="font-size:14px">5. Key Yarn Supplier – Collaboration</h3>
+    <div class="message">We would like to share a rolling view of expected yarn demand to support your capacity planning. Confirmed purchase orders will remain the basis for committed quantities and delivery dates.</div>
+  </div>
+</section>
+
+<div class="footer">Stakeholder Communication Plan | Academic / Internship Demonstration | Coimbatore Textile Demand Forecasting</div>
+</main>
+</div>
+
+<script>
+const stakeholders = [
+ {name:"Board",influence:5,interest:4,current:"Neutral",desired:"Supportive",baseline:3,currentScore:4},
+ {name:"Plant Heads",influence:5,interest:5,current:"Neutral",desired:"Supportive",baseline:3,currentScore:4},
+ {name:"Production Planners",influence:4,interest:5,current:"Resistant",desired:"Neutral",baseline:2,currentScore:3},
+ {name:"Sales",influence:4,interest:4,current:"Neutral",desired:"Supportive",baseline:3,currentScore:4},
+ {name:"Procurement",influence:4,interest:4,current:"Neutral",desired:"Supportive",baseline:3,currentScore:4},
+ {name:"IT / Data",influence:4,interest:3,current:"Supportive",desired:"Supportive",baseline:4,currentScore:4},
+ {name:"Finance",influence:4,interest:3,current:"Neutral",desired:"Supportive",baseline:3,currentScore:3},
+ {name:"Key Yarn Supplier",influence:3,interest:3,current:"Neutral",desired:"Collaborative",baseline:3,currentScore:3}
+];
+
+const calendar = [
+ ["Week 1","Project kickoff","Introduce objectives and identify stakeholders."],
+ ["Week 2","Executive alignment","Confirm project value, risks and sponsorship."],
+ ["Week 3","Planner engagement","Conduct workshops to understand concerns."],
+ ["Week 4","Operational discovery","Collect shop-floor feedback and workflow issues."],
+ ["Week 5","Technical demonstration","Explain data inputs and model outputs."],
+ ["Week 6","Pilot preparation","Confirm training, roles and escalation contacts."],
+ ["Week 7","Pilot launch","Provide daily support and monitor issues."],
+ ["Week 8","Sentiment review","Measure attitude changes and target two group improvements."],
+ ["Week 9","Feedback improvements","Communicate changes made from stakeholder feedback."],
+ ["Week 10","Supplier coordination","Review rolling demand visibility and supply concerns."],
+ ["Week 11","Benefits review","Review adoption, operational results and costs."],
+ ["Week 12","Transition and closure","Share outcomes and agree ongoing ownership."]
+];
+
+const intervention = {
+ "Board":"Provide concise progress, risk and benefit updates.",
+ "Plant Heads":"Arrange operational review and resolve capacity concerns.",
+ "Production Planners":"Hold listening sessions and demonstrate human override.",
+ "Sales":"Review demand changes and agree exception rules.",
+ "Procurement":"Review inventory assumptions and purchasing risks.",
+ "IT / Data":"Investigate data quality and model performance.",
+ "Finance":"Provide cost, benefit and working-capital evidence.",
+ "Key Yarn Supplier":"Arrange a joint forecast and order review."
+};
+
+function renderStakeholders() {
+ const body=document.getElementById("stakeholderRows");
+ body.innerHTML=stakeholders.map((s,i)=>`
+ <tr>
+ <td><b>${s.name}</b></td>
+ <td><select id="inf${i}">${[1,2,3,4,5].map(n=>`<option ${n===s.influence?"selected":""}>${n}</option>`).join("")}</select></td>
+ <td><select id="int${i}">${[1,2,3,4,5].map(n=>`<option ${n===s.interest?"selected":""}>${n}</option>`).join("")}</select></td>
+ <td>${s.current}</td><td>${s.desired}</td>
+ </tr>`).join("");
+}
+
+function renderSentiment() {
+ const body=document.getElementById("sentimentRows");
+ body.innerHTML=stakeholders.map((s,i)=>{
+ const status=s.currentScore<=2?"red":s.currentScore<s.baseline?"amber":s.currentScore>s.baseline?"green":"blue";
+ const label=s.currentScore<=2?"Needs action":s.currentScore<s.baseline?"Declining":s.currentScore>s.baseline?"Improving":"Stable";
+ return `<tr>
+ <td><b>${s.name}</b></td><td>${s.baseline}/5</td>
+ <td><select id="score${i}" aria-label="Current score for ${s.name}">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===s.currentScore?"selected":""}>${n}</option>`).join("")}</select></td>
+ <td><span class="status ${status}">${label}</span></td>
+ <td>${intervention[s.name]}</td></tr>`;
+ }).join("");
+ drawSentiment();
+}
+
+function drawSentiment() {
+ const average=stakeholders.reduce((a,s)=>a+s.currentScore,0)/stakeholders.length;
+ document.getElementById("averageScore").textContent=average.toFixed(1);
+ document.getElementById("positiveCount").textContent=stakeholders.filter(s=>s.currentScore>=4).length;
+ document.getElementById("alertCount").textContent=stakeholders.filter(s=>s.currentScore<=2).length;
+ document.getElementById("sentimentBars").innerHTML=stakeholders.map(s=>`
+ <div class="bar-row"><span>${s.name}</span>
+ <div class="bar"><span style="width:${s.currentScore*20}%"></span></div>
+ <b>${s.currentScore}/5</b></div>`).join("");
+}
+
+function updateSentiment() {
+ stakeholders.forEach((s,i)=>{
+ s.currentScore=Number(document.getElementById("score"+i).value);
+ });
+ renderSentiment();
+ document.getElementById("saveMessage").textContent=" Sentiment dashboard updated.";
+}
+
+function saveData() {
+ stakeholders.forEach((s,i)=>{
+ s.influence=Number(document.getElementById("inf"+i).value);
+ s.interest=Number(document.getElementById("int"+i).value);
+ });
+ document.getElementById("saveMessage").textContent=" Stakeholder scores updated.";
+}
+
+function renderCalendar() {
+ document.getElementById("calendarList").innerHTML=calendar.map(w=>`
+ <div class="timeline-item">
+ <strong>${w[0]} – ${w[1]}</strong><p>${w[2]}</p>
+ </div>`).join("");
+}
+
+const titles={
+ overview:"Project Overview",stakeholders:"Stakeholder Map",
+ strategy:"Engagement Strategy",calendar:"12-Week Communication Calendar",
+ sentiment:"Sentiment Tracker",escalation:"Escalation Management",
+ messages:"Sample Communication Messages"
+};
+
+document.querySelectorAll(".nav-btn").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById(btn.dataset.page).classList.add("active");
+  document.getElementById("pageTitle").textContent=titles[btn.dataset.page];
+ });
+});
+
+renderStakeholders();
+renderSentiment();
+renderCalendar();
+</script>
+</body>
+</html>
