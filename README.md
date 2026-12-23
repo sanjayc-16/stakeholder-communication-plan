@@ -4,15 +4,6 @@
 
 A stakeholder engagement plan and dashboard for a Coimbatore textile firm introducing a demand forecasting model. It addresses planner resistance, coordination between teams and adoption.
 
-## Screenshots
-
-![Overview](01-overview.png)
-![Stakeholder map](02-stakeholder-map.png)
-![Engagement strategy](03-engagement-strategy.png)
-![12-week calendar](04-calendar.png)
-![Sentiment tracker](05-sentiment-tracker.png)
-![Escalation plan](06-escalation-plan.png)
-![Sample messages](07-sample-messages.png)
 
 ## Stakeholder Groups
 
@@ -62,13 +53,24 @@ Open http://localhost:8000 and keep the Command Prompt window open.
 
 ## Technologies
 
-HTML, CSS and JavaScript.
+-**HTML**
+-**CSS** 
+-**JavaScript**
+
+## Screenshots
+
+![Overview](01-overview.png)
+![Stakeholder map](02-stakeholder-map.png)
+![Engagement strategy](03-engagement-strategy.png)
+![12-week calendar](04-calendar.png)
+![Sentiment tracker](05-sentiment-tracker.png)
+![Escalation plan](06-escalation-plan.png)
+![Sample messages](07-sample-messages.png)
 
 ## Important Note
 
 Stakeholder ratings and sentiment scores are provisional assumptions, not survey results. Validate them through stakeholder interviews before use.
 
 ---
-
 - **Project type:** Internship task · 
 - **Domain:** Stakeholder Management ·
