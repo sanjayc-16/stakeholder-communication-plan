@@ -1,4 +1,4 @@
-![Stakeholder Communication Plan banner](banner(1).png)
+![Stakeholder Communication Plan banner](stake.png)
 
 # Stakeholder Communication Plan – Demand Forecasting Project
 
