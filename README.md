@@ -1,6 +1,6 @@
+# Stakeholder Communication Plan – Demand Forecasting Project
 ![Stakeholder Communication Plan banner](stake.png)
 
-# Stakeholder Communication Plan – Demand Forecasting Project
 
 A stakeholder engagement plan and dashboard for a Coimbatore textile firm introducing a demand forecasting model. It addresses planner resistance, coordination between teams and adoption.
 
