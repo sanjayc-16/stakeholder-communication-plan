@@ -53,9 +53,9 @@ Open http://localhost:8000 and keep the Command Prompt window open.
 
 ## Technologies
 
--**HTML**
--**CSS** 
--**JavaScript**
+- **HTML**
+- **CSS** 
+- **JavaScript**
 
 ## Screenshots
 
