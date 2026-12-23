@@ -1,124 +1,73 @@
+![Stakeholder Communication Plan banner](banner(1).png)
+
 # Stakeholder Communication Plan – Demand Forecasting Project
 
-## Project Overview
+A stakeholder engagement plan and dashboard for a Coimbatore textile firm introducing a demand forecasting model. It addresses planner resistance, coordination between teams and adoption.
 
-This project presents an interactive Stakeholder Communication Dashboard for a Coimbatore-based textile firm introducing a demand forecasting model.
+## Screenshots
 
-The main objective is to develop an effective communication and engagement strategy that addresses stakeholder concerns, manages resistance to change, encourages collaboration and supports successful implementation of the forecasting model.
-
-## Business Scenario
-
-A textile manufacturing company is introducing a demand forecasting model to improve:
-
-- Production planning
-- Raw material procurement
-- Sales coordination
-- Inventory management
-- Business decision-making
-
-However, some stakeholders, particularly production planners, may resist the implementation due to concerns about losing control over existing planning decisions.
-
-This project develops a structured communication plan to address these challenges.
-
-## Project Objectives
-
-- Identify and analyse key stakeholders.
-- Evaluate stakeholder influence and interest.
-- Understand current attitudes, concerns and expected benefits.
-- Develop tailored communication strategies.
-- Establish a 12-week communication calendar.
-- Track stakeholder sentiment and feedback.
-- Define escalation procedures for potential issues.
-- Measure stakeholder engagement and project adoption.
+![Overview](01-overview.png)
+![Stakeholder map](02-stakeholder-map.png)
+![Engagement strategy](03-engagement-strategy.png)
+![12-week calendar](04-calendar.png)
+![Sentiment tracker](05-sentiment-tracker.png)
+![Escalation plan](06-escalation-plan.png)
+![Sample messages](07-sample-messages.png)
 
 ## Stakeholder Groups
 
-1. Board
-2. Plant Heads
-3. Production Planners
-4. Sales Team
-5. Procurement Team
-6. IT / Data Team
-7. Finance Team
-8. Key Yarn Supplier
+Board, Plant Heads, Production Planners, Sales, Procurement, IT/Data, Finance and a Key Yarn Supplier.
 
-## Dashboard Features
+## Features
 
-- Project overview and KPI summary
-- Stakeholder analysis
-- Influence-interest matrix
-- Communication and engagement strategy
-- 12-week communication calendar
+- Stakeholder analysis and influence–interest matrix
+- Communication strategy and 12-week calendar
+- Feedback, escalation and scenario plans
+- Sample messages, including Tamil
 - Fortnightly sentiment tracking
-- Stakeholder feedback and intervention planning
-- Escalation management
-- Sample stakeholder communication messages
 
-## Technologies Used
+## Files
 
-- HTML – Website structure
-- CSS – User interface and styling
-- JavaScript – Interactive functionality
-- Python 3.13 – Local development server
-- GitHub – Version control and project hosting
-- GitHub Pages – Website publishing
+| File | Contents |
+|---|---|
+| `index.html` | Interactive dashboard |
+| `Stakeholder_Communication_Plan_Final_Report.docx` | Full report |
+| `Engagement_Tracker.xlsx` | Sentiment scores, status and interventions |
+| `01` to `07` `.png` files | Dashboard screenshots |
+| `banner.png` | README banner |
+| `LICENSE` | Licence terms |
 
-## Project Structure
+## Run Locally
 
-```text
-stakeholder-communication-plan/
-│
-├── index.html
-└── README.md
-```
-
-## How to Run the Project Locally
-
-### Step 1: Open Command Prompt
-
-### Step 2: Navigate to the project folder
+Requires Git and Python 3.
 
 ```cmd
-```
-
-### Step 3: Start the local server
-
-```cmd
+git clone https://github.com/sanjayc-16/stakeholder-communication-plan.git
+cd stakeholder-communication-plan
 python -m http.server 8000
 ```
 
-### Step 4: Open the dashboard
+Open http://localhost:8000 and keep the Command Prompt window open.
 
-Visit:
+## Proposed Targets
 
-http://localhost:8000
-
-Keep the Command Prompt window open while using the dashboard.
-
-## Key Performance Indicators
-
-| KPI | Target |
+| Measure | Target |
 |---|---:|
 | Planner briefing attendance | 90% |
 | Stakeholder participation | 85% |
-| Resistant groups moving towards neutral | At least 2 by Week 8 |
-| Feedback actioned within 5 working days | 90% |
-| Employee awareness | 90% |
+| Stakeholder awareness | 90% |
+| Feedback response within target time | 90% |
+| Issues with an assigned owner | 100% |
+| Resistant groups moving to neutral | At least 2 by Week 8, subject to baseline validation |
 
-## Project Duration
+## Technologies
 
-12 Weeks
-
-## Expected Outcome
-
-The project aims to improve stakeholder awareness, reduce resistance, strengthen cross-functional collaboration and support the successful adoption of the demand forecasting model.
+HTML, CSS and JavaScript.
 
 ## Important Note
 
-Stakeholder attitudes and initial sentiment scores shown in the dashboard are provisional planning assumptions. They should be validated and updated using actual stakeholder interviews and feedback.
+Stakeholder ratings and sentiment scores are provisional assumptions, not survey results. Validate them through stakeholder interviews before use.
 
 ---
 
-**Project Type:** Internship Task  
-**Domain:** Business Analytics / Stakeholder Management  
-**Location:** Coimbatore, Tamil Nadu, India
+**Project type:** Internship task · **Domain:** Stakeholder Management · **Author:** Sanjay C
