@@ -70,4 +70,5 @@ Stakeholder ratings and sentiment scores are provisional assumptions, not survey
 
 ---
 
-**Project type:** Internship task · **Domain:** Stakeholder Management · **Author:** Sanjay C
+- **Project type:** Internship task · 
+- **Domain:** Stakeholder Management ·
